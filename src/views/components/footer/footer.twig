@@ -1,0 +1,20 @@
+{# Footer component #}
+<footer class="site-footer">
+    <div class="container footer-top">
+        <div class="footer-about">
+            <img src="{{ store.avatar }}" alt="{{ store.name }}">
+            <p>{{ store.description|raw }}</p>
+        </div>
+        <div class="footer-links">
+            <h4>روابط مهمة</h4>
+            <ul>
+                <li><a href="{{ '/offers'|url }}">العروض</a></li>
+                <li><a href="{{ '/page/terms'|url }}">الشروط والأحكام</a></li>
+                <li><a href="{{ '/page/privacy'|url }}">سياسة الخصوصية</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>&copy; {{ 'now'|date('Y') }} {{ store.name }}</span>
+    </div>
+</footer>

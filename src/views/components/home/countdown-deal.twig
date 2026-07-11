@@ -1,0 +1,19 @@
+{% if component.product %}
+<section class="deal-of-day">
+    <div class="container deal-of-day__inner">
+        <div class="deal-of-day__info">
+            <span class="badge">{{ component.title|default('صفقة اليوم') }}</span>
+            <h2>{{ component.subtitle|default('وفّر حتى 23%') }}</h2>
+            <salla-countdown date="{{ component.end_at }}" labels-day="يوم" labels-hour="ساعة" labels-minute="دقيقة" labels-second="ثانية"></salla-countdown>
+        </div>
+        <div class="deal-of-day__product">
+            <a href="{{ component.product.url }}"><img src="{{ component.product.image.url }}" alt="{{ component.product.name }}" loading="lazy"></a>
+            <h3>{{ component.product.name }}</h3>
+            <div class="price-row">
+                <span class="price">{{ component.product.sale_price|money }}</span>
+            </div>
+            <salla-add-product store-id="{{ component.product.id }}"></salla-add-product>
+        </div>
+    </div>
+</section>
+{% endif %}

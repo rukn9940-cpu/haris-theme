@@ -1,0 +1,14 @@
+<section class="feature-banner">
+    <div class="container feature-banner__inner">
+        <div class="feature-banner__text">
+            <h2>{{ component.title|default('جرس الباب الذكي') }}</h2>
+            <p>{{ component.description|default('') }}</p>
+            {% if component.button_url %}
+            <a href="{{ component.button_url }}" class="btn btn--primary">{{ component.button_text|default('تعرّف أكثر') }}</a>
+            {% endif %}
+        </div>
+        <div class="feature-banner__image">
+            <img src="{{ component.image }}" alt="{{ component.title }}" loading="lazy">
+        </div>
+    </div>
+</section>

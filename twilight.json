@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "theme_name": "حارس - Haris",
+  "repo_url": "https://github.com/YOUR_GITHUB_USERNAME/haris-theme",
+  "support_url": "https://rkn-alahtraf2.com",
+
+  "settings": [
+    {
+      "type": "boolean",
+      "label": "تفعيل تدوير المنتج 360°",
+      "id": "enable_product_360",
+      "format": "switch",
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "label": "تفعيل فيديوهات الريلز في صفحة المنتج",
+      "id": "enable_product_reels",
+      "format": "switch",
+      "selected": true
+    },
+    {
+      "type": "string",
+      "label": "عدد صور دورة 360°",
+      "id": "product_360_frame_count",
+      "format": "text",
+      "value": "24"
+    },
+    {
+      "type": "string",
+      "id": "placeholder",
+      "format": "hidden",
+      "value": "images/img_placeholder.png"
+    }
+  ],
+
+  "features": [
+    "component-photos-slider",
+    "component-store-features",
+    "component-featured-products-1",
+    "component-products-slider",
+    "component-testimonials",
+    "component-brands",
+    "component-square-photos",
+    "filters"
+  ],
+
+  "components": [
+    {
+      "name": "countdown-deal",
+      "title": "صفقة اليوم (عدّاد تنازلي)",
+      "icon": "sicon-time",
+      "path": "home.countdown-deal",
+      "fields": [
+        { "id": "title", "type": "string", "label": "عنوان القسم" },
+        { "id": "subtitle", "type": "string", "label": "نص فرعي" },
+        { "id": "end_at", "type": "string", "format": "datetime", "label": "وقت انتهاء العرض" },
+        { "id": "product", "type": "product", "label": "المنتج المعروض" }
+      ]
+    },
+    {
+      "name": "bundle-packages",
+      "title": "الباقات الجاهزة",
+      "icon": "sicon-box",
+      "path": "home.bundle-packages",
+      "fields": [
+        { "id": "title", "type": "string", "label": "عنوان القسم" },
+        { "id": "subtitle", "type": "string", "label": "نص فرعي" },
+        {
+          "id": "packages",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 6,
+          "fields": [
+            { "id": "image", "type": "string", "format": "image" },
+            { "id": "title", "type": "string" },
+            { "id": "url", "type": "string", "format": "url" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feature-banner",
+      "title": "بانر ميزة (جرس الباب الذكي)",
+      "icon": "sicon-image",
+      "path": "home.feature-banner",
+      "fields": [
+        { "id": "title", "type": "string", "label": "عنوان" },
+        { "id": "description", "type": "string", "format": "textarea", "label": "وصف" },
+        { "id": "image", "type": "string", "format": "image", "label": "صورة" },
+        { "id": "button_text", "type": "string", "label": "نص الزر" },
+        { "id": "button_url", "type": "string", "format": "url", "label": "رابط الزر" }
+      ]
+    }
+  ]
+}

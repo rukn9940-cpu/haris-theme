@@ -1,0 +1,72 @@
+{% extends 'layouts.master' %}
+{% block title %}{{ product.name }} — {{ store.name }}{% endblock %}
+{% block content %}
+<div class="container">
+    {% component 'breadcrumbs' %}
+    <div class="product-single">
+        <div class="product-gallery">
+            {% set has_360_frames = product.images|length >= 8 and theme.settings.enable_product_360 %}
+            {% set reel_urls = product.metadata.reels|default('')|split('\n') %}
+            {% set has_reels = reel_urls|length > 0 and theme.settings.enable_product_reels %}
+            {% if has_360_frames or has_reels %}
+            <div class="gallery-tabs" role="tablist">
+                <button type="button" class="gallery-tab is-active" data-tab="photos">صورة المنتج</button>
+                {% if has_360_frames %}<button type="button" class="gallery-tab" data-tab="rotate-360"><i class="sicon-refresh"></i> 360°</button>{% endif %}
+                {% if has_reels %}<button type="button" class="gallery-tab" data-tab="reels"><i class="sicon-video-camera"></i> ريلز</button>{% endif %}
+            </div>
+            {% endif %}
+            <div class="gallery-pane is-active" data-pane="photos">
+                <salla-slider>
+                    {% for image in product.images %}<img src="{{ image.url }}" alt="{{ image.alt|default(product.name) }}" loading="lazy">{% endfor %}
+                </salla-slider>
+            </div>
+            {% if has_360_frames %}
+            <div class="gallery-pane" data-pane="rotate-360">
+                <div class="product-360" data-product-360 data-frames="{{ product.images|map(i => i.url)|join('|') }}" aria-label="اسحب لتدوير المنتج 360 درجة">
+                    <img class="product-360__frame" src="{{ product.images[0].url }}" alt="{{ product.name }} — 360°" draggable="false">
+                    <span class="product-360__hint"><i class="sicon-refresh"></i> اسحب للتدوير</span>
+                </div>
+            </div>
+            {% endif %}
+            {% if has_reels %}
+            <div class="gallery-pane" data-pane="reels">
+                <div class="product-reels" data-product-reels>
+                    {% for url in reel_urls %}{% if url|trim %}
+                    <div class="product-reels__item">
+                        <video src="{{ url|trim }}" playsinline muted loop preload="metadata"></video>
+                        <button type="button" class="product-reels__toggle" aria-label="تشغيل / إيقاف"><i class="sicon-play"></i></button>
+                    </div>
+                    {% endif %}{% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="product-info">
+            <h1>{{ product.name }}</h1>
+            <div class="product-rating">
+                <salla-rating-stars rating="{{ product.rating.stars }}" total="{{ product.rating.total }}"></salla-rating-stars>
+            </div>
+            <div class="product-description">{{ product.description|raw }}</div>
+            <form class="product-form" data-product-id="{{ product.id }}">
+                {% for option in product.options %}{% component 'product.options' with {'option': option} %}{% endfor %}
+                <div class="price-row">
+                    {% if product.is_on_sale %}
+                        <span class="price">{{ product.sale_price|money }}</span>
+                        <span class="old-price">{{ product.regular_price|money }}</span>
+                    {% else %}
+                        <span class="price">{{ product.price|money }}</span>
+                    {% endif %}
+                </div>
+                {% if product.is_available %}
+                    <salla-quantity-input value="1" min="1"></salla-quantity-input>
+                    <salla-add-product store-id="{{ product.id }}"></salla-add-product>
+                {% else %}
+                    <salla-button data-notify-availability>أعلمني عند التوفر</salla-button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+    {% component 'comments' %}
+    {% component 'product.similar-products' %}
+</div>
+{% endblock %}

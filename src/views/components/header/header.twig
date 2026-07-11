@@ -1,0 +1,33 @@
+{# Header component #}
+<header class="site-header">
+    <div class="top-bar">
+        <div class="container top-bar__inner">
+            <span>شحن مجاني للطلبات فوق 300 ر.س</span>
+            <span>دفع آمن 100%</span>
+            <span>ضمان معتمد</span>
+        </div>
+    </div>
+
+    <div class="container main-bar">
+        <a href="{{ store.url }}" class="logo">
+            <img src="{{ store.avatar }}" alt="{{ store.name }}" width="48" height="48">
+            <span>{{ store.name }}</span>
+        </a>
+
+        <form action="{{ search_url|default('/search') }}" class="search-form" role="search">
+            <input type="search" name="q" placeholder="ابحث عن كاميرا، باقة، جهاز تسجيل...">
+            <button type="submit" aria-label="بحث"><i class="sicon-search"></i></button>
+        </form>
+
+        <div class="header-icons">
+            <salla-user-menu></salla-user-menu>
+            <salla-cart-summary></salla-cart-summary>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="container">
+            {% component 'header.categories-menu' %}
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,4 @@
+{
+  "pages": { "home": { "free_shipping_over": "شحن مجاني للطلبات فوق :amount" } },
+  "product": { "rotate_360_hint": "اسحب للتدوير", "reels_tab": "ريلز", "photos_tab": "صورة المنتج" }
+}

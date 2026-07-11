@@ -1,0 +1,13 @@
+{% extends 'layouts.master' %}
+{% block title %}{{ store.name }}{% endblock %}
+{% block content %}
+    {% component 'component-photos-slider' %}
+    {% component 'component-store-features' %}
+    {% component 'home.bundle-packages' %}
+    {% component 'home.feature-banner' %}
+    {% component 'home.countdown-deal' %}
+    {% component 'component-featured-products-1' with {'title': 'الأعلى تقييماً من عملائنا'} %}
+    {% component 'component-products-slider' with {'title': 'أحدث المنتجات'} %}
+    {% component 'component-brands' %}
+    {% component 'component-testimonials' %}
+{% endblock %}

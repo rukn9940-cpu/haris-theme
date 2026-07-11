@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{ trans.lang.iso_code_2 }}" dir="{{ trans.lang.direction }}">
+<head>
+    {{ salla_head() }}
+
+    <title>{% block title %}{{ page_title|default(store.name) }}{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ 'styles/style.css'|asset }}">
+    <link rel="stylesheet" href="{{ 'styles/product-360-reels.css'|asset }}">
+
+    {% hook 'head:start' %}
+</head>
+<body class="theme-haris">
+
+    {% component 'header' %}
+
+    <main id="app" class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% component 'footer' %}
+
+    <script src="{{ 'js/app.js'|asset }}" defer></script>
+    <script src="{{ 'js/product-360.js'|asset }}" defer></script>
+    <script src="{{ 'js/product-reels.js'|asset }}" defer></script>
+
+    {{ salla_scripts() }}
+    {% hook 'body:end' %}
+</body>
+</html>
