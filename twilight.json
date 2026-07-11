@@ -1,97 +1,107 @@
 {
-  "version": "1.0.0",
-  "theme_name": "حارس - Haris",
-  "repo_url": "https://github.com/YOUR_GITHUB_USERNAME/haris-theme",
+  "name": {
+    "ar": "حارس",
+    "en": "Haris"
+  },
+  "repository": "https://github.com/rukn9940-cpu/haris-theme",
+  "author_email": "rukn9940@gmail.com",
   "support_url": "https://rkn-alahtraf2.com",
-
-  "settings": [
-    {
-      "type": "boolean",
-      "label": "تفعيل تدوير المنتج 360°",
-      "id": "enable_product_360",
-      "format": "switch",
-      "selected": true
-    },
-    {
-      "type": "boolean",
-      "label": "تفعيل فيديوهات الريلز في صفحة المنتج",
-      "id": "enable_product_reels",
-      "format": "switch",
-      "selected": true
-    },
-    {
-      "type": "string",
-      "label": "عدد صور دورة 360°",
-      "id": "product_360_frame_count",
-      "format": "text",
-      "value": "24"
-    },
-    {
-      "type": "string",
-      "id": "placeholder",
-      "format": "hidden",
-      "value": "images/img_placeholder.png"
-    }
-  ],
-
+  "description": {
+    "ar": "ثيم مخصص لمتاجر أنظمة المراقبة والإلكترونيات، مع دعم عرض المنتج بتقنية 360 درجة وقسم فيديوهات ريلز.",
+    "en": "A theme tailored for surveillance and electronics stores, with 360-degree product view and a video reels section."
+  },
   "features": [
     "component-photos-slider",
     "component-store-features",
-    "component-featured-products-1",
+    "component-featured-products",
     "component-products-slider",
     "component-testimonials",
     "component-brands",
     "component-square-photos",
     "filters"
   ],
-
+  "settings": [
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تفعيل تدوير المنتج 360°",
+      "description": "عند توفر عدد كافٍ من صور المنتج المتتابعة، يظهر زر لعرض المنتج بتقنية 360°",
+      "id": "enable_product_360",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تفعيل فيديوهات الريلز في صفحة المنتج",
+      "description": null,
+      "id": "enable_product_reels",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "number",
+      "icon": "sicon-image",
+      "label": "الحد الأدنى لعدد الصور لتفعيل عرض 360°",
+      "description": "يُفضّل بين 8 و36 صورة",
+      "id": "product_360_frame_count",
+      "format": "integer",
+      "required": false,
+      "value": 24,
+      "minimum": 8,
+      "maximum": 72
+    }
+  ],
   "components": [
     {
-      "name": "countdown-deal",
-      "title": "صفقة اليوم (عدّاد تنازلي)",
+      "key": "cd780812-ae6c-47a5-8bcd-ea6195db6d4e",
+      "title": { "en": "Countdown Deal", "ar": "صفقة اليوم (عدّاد تنازلي)" },
       "icon": "sicon-time",
       "path": "home.countdown-deal",
+      "is_default": true,
       "fields": [
-        { "id": "title", "type": "string", "label": "عنوان القسم" },
-        { "id": "subtitle", "type": "string", "label": "نص فرعي" },
-        { "id": "end_at", "type": "string", "format": "datetime", "label": "وقت انتهاء العرض" },
-        { "id": "product", "type": "product", "label": "المنتج المعروض" }
+        { "id": "title", "type": "string", "format": "text", "label": "عنوان القسم", "multilanguage": true, "required": false },
+        { "id": "subtitle", "type": "string", "format": "text", "label": "نص فرعي", "multilanguage": true, "required": false },
+        { "id": "end_at", "type": "string", "format": "datetime", "label": "وقت انتهاء العرض", "required": false },
+        { "id": "product", "type": "items", "format": "dropdown-list", "label": "المنتج المعروض", "source": "products", "multichoice": false, "searchable": true, "selected": [], "options": [], "required": false }
       ]
     },
     {
-      "name": "bundle-packages",
-      "title": "الباقات الجاهزة",
+      "key": "b52acc86-3cf6-4d7b-8ecc-7743cda29199",
+      "title": { "en": "Bundle Packages", "ar": "الباقات الجاهزة" },
       "icon": "sicon-box",
       "path": "home.bundle-packages",
+      "is_default": true,
       "fields": [
-        { "id": "title", "type": "string", "label": "عنوان القسم" },
-        { "id": "subtitle", "type": "string", "label": "نص فرعي" },
+        { "id": "title", "type": "string", "format": "text", "label": "عنوان القسم", "multilanguage": true, "required": false },
+        { "id": "subtitle", "type": "string", "format": "text", "label": "نص فرعي", "multilanguage": true, "required": false },
         {
-          "id": "packages",
-          "type": "collection",
-          "format": "collection",
-          "required": true,
-          "minLength": 1,
-          "maxLength": 6,
+          "id": "packages", "type": "collection", "format": "collection", "label": "الباقات", "item_label": "باقة",
+          "required": true, "minLength": 1, "maxLength": 6, "value": [],
           "fields": [
-            { "id": "image", "type": "string", "format": "image" },
-            { "id": "title", "type": "string" },
-            { "id": "url", "type": "string", "format": "url" }
+            { "id": "packages.image", "type": "string", "format": "image", "label": "صورة", "required": true },
+            { "id": "packages.title", "type": "string", "format": "text", "label": "العنوان", "multilanguage": true, "required": false },
+            { "id": "packages.url", "type": "string", "format": "text", "label": "الرابط", "required": false }
           ]
         }
       ]
     },
     {
-      "name": "feature-banner",
-      "title": "بانر ميزة (جرس الباب الذكي)",
+      "key": "1511c44b-7b5d-4f20-bb3a-3fd8bb444779",
+      "title": { "en": "Feature Banner", "ar": "بانر ميزة (جرس الباب الذكي)" },
       "icon": "sicon-image",
       "path": "home.feature-banner",
+      "is_default": true,
       "fields": [
-        { "id": "title", "type": "string", "label": "عنوان" },
-        { "id": "description", "type": "string", "format": "textarea", "label": "وصف" },
-        { "id": "image", "type": "string", "format": "image", "label": "صورة" },
-        { "id": "button_text", "type": "string", "label": "نص الزر" },
-        { "id": "button_url", "type": "string", "format": "url", "label": "رابط الزر" }
+        { "id": "title", "type": "string", "format": "text", "label": "عنوان", "multilanguage": true, "required": false },
+        { "id": "description", "type": "string", "format": "textarea", "label": "وصف", "multilanguage": true, "required": false },
+        { "id": "image", "type": "string", "format": "image", "label": "صورة", "required": true },
+        { "id": "button_text", "type": "string", "format": "text", "label": "نص الزر", "multilanguage": true, "required": false },
+        { "id": "button_url", "type": "string", "format": "text", "label": "رابط الزر", "required": false }
       ]
     }
   ]
